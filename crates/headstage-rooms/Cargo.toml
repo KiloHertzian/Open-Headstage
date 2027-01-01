@@ -1,0 +1,15 @@
+[package]
+name = "headstage-rooms"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Loads measured studio rooms and fits them to the host's sample rate"
+
+[dependencies]
+headstage-core = { path = "../headstage-core" }
+dirs = "5.0.1"
+hound = "3.5"
+realfft = "3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

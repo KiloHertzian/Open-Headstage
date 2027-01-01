@@ -1,0 +1,10 @@
+[package]
+name = "headstage-eq"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Headphone correction: reads and fits equaliser settings, and applies them to stereo sound"
+
+[dependencies]
+biquad = "0.4.1"

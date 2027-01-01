@@ -1,0 +1,17 @@
+[package]
+name = "headstage-tracker-wire"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "What the Open Headstage head tracker and the computer share: the MIDI message and the sensor's numbers"
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+# Reading the sensor over I²C, for the firmwares. The computer does not need it.
+bus = ["dep:embedded-hal-async"]
+
+[dependencies]
+embedded-hal-async = { version = "1", optional = true }

@@ -1,0 +1,16 @@
+# A workspace of its own: two programs for two microcontrollers.
+#
+#   cargo test                     the logic, on this computer
+#   cargo build --release --target thumbv7em-none-eabihf -p headstage-band -p headstage-dongle
+
+[workspace]
+resolver = "3"
+members = ["link", "board", "band", "dongle"]
+default-members = ["link"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+# Symbols are kept in the ELF file; the UF2 does not carry them.
+debug = 2

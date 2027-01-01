@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Open Headstage</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="capture">Other apps</string>
+    <string name="capture_note">Other apps: plays sound from apps that permit Android audio capture (such as browsers, VLC, Bandcamp, and games) through the 3D room. When an app opts out of capture (allowAudioPlaybackCapture=false), Open Headstage respects that setting and applies standard Android session EQ only; for full 3D rooms, use My music or stream unencrypted WAV/PCM from your own Audio server.</string>
+    <string name="grant" translatable="false">adb shell pm grant org.openheadstage.app android.permission.DUMP</string>
+    <string name="setup">One-time setup</string>
+    <string name="setup_text">Sound from other apps needs one command from a computer, once. To keep you from hearing the original on top, Open Headstage must see which app plays, and Android gives that right only from a computer. Connect the phone with USB debugging on and run:\n\n%1$s\n\nSome phones refuse this command at first. If yours does, turn on \"Disable permission monitoring\" (or \"Disable system optimisation\") at the end of Developer options, restart the phone and run the command again.\n\nThe permission stays until Open Headstage is uninstalled.</string>
+    <string name="copy">Copy command</string>
+    <string name="close">Close</string>
+    <string name="no_room">No room</string>
+    <string name="measure">Benchmark CPU &amp; battery (cycles all rooms)</string>
+    <string name="measure_stop">Stop measuring</string>
+    <string name="share">Share result</string>
+    <string name="clock_note">A percent of one core depends on that core\'s clock speed at that moment. Whole app includes drawing this screen; lock the phone during Measure to see what playback alone costs.</string>
+    <string name="licence">Free and open source, under the Apache License 2.0 (for personal acoustic experimentation and non-commercial research): https://www.apache.org/licenses/LICENSE-2.0</string>
+    <string name="picture_credit">Generic studio illustrations (Timber mastering suite, Reference listening room, Nearfield project studio, Concrete &amp; walnut control room) are original unbranded Open Headstage illustrations under Apache-2.0, depicting no real studio or brand. The optional \"Broadcast console (classic)\" illustration is adapted from \"WDR control rooms\" binaural room impulse responses and photographs by Philipp Stade, Benjamin Bernschütz and Maximilian Rühl (TH Köln, with Westdeutscher Rundfunk), https://zenodo.org/records/3930833 (original CC BY 4.0 / CC BY-SA 3.0; adaptation licensed CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/; no endorsement implied).</string>
+</resources>

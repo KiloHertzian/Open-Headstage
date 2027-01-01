@@ -1,0 +1,60 @@
+# Licence and source rules for cargo-deny (https://github.com/EmbarkStudios/cargo-deny).
+#
+# The repo has five lock files. Check each one, from the top folder. --workspace matters:
+# without it the top folder's package is the only root and other workspace members are skipped.
+#
+#   cargo deny --workspace --locked check licenses sources
+#   cargo deny --manifest-path apps/headstage-android/rust/Cargo.toml --config deny.toml --locked check licenses sources
+#   cargo deny --manifest-path xtask/Cargo.toml --config deny.toml --locked check licenses sources
+#   cargo deny --manifest-path firmware/head-tracker/Cargo.toml --config deny.toml --workspace --locked check licenses sources
+#   cargo deny --manifest-path firmware/head-tracker-wireless/Cargo.toml --config deny.toml --workspace --locked check licenses sources
+#
+# A crate that offers a choice ("A OR B") passes when one side of the choice is allowed here.
+# Passing this check does not ship the notices: every binary still needs the licence texts.
+
+[graph]
+# Every feature and every target, so nothing hides behind a switch.
+all-features = true
+
+[licenses]
+# Permissive licences that some crate in a lock file needs. Nothing copyleft is allowed in general.
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-1-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+# Licences that are accepted for one named crate only. A new crate under one of them must be
+# looked at first.
+exceptions = [
+    # File-level copyleft. Used unchanged; a binary must say where its source is.
+    { crate = "option-ext", allow = ["MPL-2.0"] },
+    # The list of authorities that certify web servers, for downloading headphone corrections. A
+    # data licence that asks only that its text is passed on.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+    # The fonts that egui carries.
+    { crate = "epaint_default_fonts", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+]
+confidence-threshold = 0.9
+# The xtask, Android and firmware lock files do not use every entry above.
+unused-allowed-license = "allow"
+unused-license-exception = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = [
+    "https://github.com/robbert-vdh/nih-plug.git",
+    "https://github.com/robbert-vdh/rust-assert-no-alloc.git",
+    "https://github.com/RustAudio/baseview.git",
+    "https://github.com/BillyDM/egui-baseview.git",
+    "https://github.com/micahrj/clap-sys.git",
+    "https://github.com/nicokoch/reflink.git",
+]

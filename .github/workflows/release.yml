@@ -1,0 +1,194 @@
+name: Release Binaries
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label for artifacts (e.g. v0.6.0)"
+        required: false
+        default: "v0.6.0"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PYTHONUTF8: "1"
+
+jobs:
+  compliance_gate:
+    name: Licence, SBOM & Privacy Gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.87.0
+      - name: Verify SBOM & Crate Licences
+        run: |
+          python3 tools/sbom.py --check
+          python3 tools/privacy_check.py
+
+  build_desktop:
+    name: Build & Package (${{ matrix.label }})
+    needs: compliance_gate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows
+            label: Windows x86_64
+            os: windows-2022
+            triple: x86_64-pc-windows-msvc
+          - target: macos
+            label: macOS Apple Silicon arm64
+            os: macos-15
+            triple: aarch64-apple-darwin
+          - target: linux
+            label: Linux x86_64
+            os: ubuntu-24.04
+            triple: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux system libraries
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libclang-dev libpipewire-0.3-dev \
+            libgl-dev libx11-xcb-dev libmysofa-dev libasound2-dev libjack-dev
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.87.0
+          targets: ${{ matrix.triple }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: release-${{ matrix.target }}
+
+      - name: Resolve version label
+        id: ver
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ inputs.version || 'v0.6.0' }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build, verify notices, and package archive
+        run: python tools/package_release.py --target ${{ matrix.target }} --version ${{ steps.ver.outputs.tag }} --out dist
+
+      - name: Upload release archive & SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: Open-Headstage-${{ matrix.target }}
+          path: |
+            dist/*
+          if-no-files-found: error
+
+  build_android:
+    name: Build & Package (Android arm64 + x86_64 APK)
+    needs: compliance_gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.9.3"
+
+      - name: Install Android SDK 36 & NDK 28.2.13676358
+        run: |
+          SDKM="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "${SDKM}" --licenses >/dev/null || true
+          "${SDKM}" "platforms;android-36" "build-tools;36.1.0" "ndk;28.2.13676358"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.87.0
+          targets: aarch64-linux-android, x86_64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/headstage-android/rust -> apps/headstage-android/app/build/cargo"
+          prefix-key: release-android
+
+      - name: Resolve version label
+        id: ver
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ inputs.version || 'v0.6.0' }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test & package clean Android APK
+        run: |
+          gradle --no-daemon -p apps/headstage-android testDebugUnitTest assembleDebug
+          mkdir -p dist
+          APK_NAME="Open-Headstage-${{ steps.ver.outputs.tag }}-android.apk"
+          cp apps/headstage-android/app/build/outputs/apk/debug/app-debug.apk "dist/${APK_NAME}"
+          (cd dist && sha256sum "${APK_NAME}" > "${APK_NAME}.sha256")
+
+      - name: Upload Android APK & SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: Open-Headstage-android
+          path: |
+            dist/*
+          if-no-files-found: error
+
+  publish_release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build_desktop, build_android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Write release notes with licensing & safety disclosures
+        run: |
+          cat > RELEASE_NOTES.md <<'EOF'
+          ## Open Headstage ${{ github.ref_name }}
+
+          Speakers in a real studio, heard on the headphones you own.
+
+          ### Downloads
+          - **Windows 10/11 (`x86_64`)**: `Open-Headstage-${{ github.ref_name }}-windows-x86_64.zip` — includes `Open-Headstage.exe` (captures Windows system audio automatically via native WASAPI loopback; no driver install required) and `Open Headstage.clap` for DAWs.
+          - **macOS 13+ (`Apple Silicon arm64`)**: `Open-Headstage-${{ github.ref_name }}-macos-arm64.zip` — includes `Open Headstage.app` and `Open Headstage.clap` (pair with a separate virtual audio driver such as BlackHole 2ch for system-wide macOS sound, or load the CLAP plug-in directly in your DAW).
+          - **Linux (`x86_64`, PipeWire)**: `Open-Headstage-${{ github.ref_name }}-linux-x86_64.tar.gz` — includes `headstage-live` and `Open Headstage.clap`.
+          - **Android 10+ (`arm64-v8a` + `x86_64`)**: `Open-Headstage-${{ github.ref_name }}-android.apk` — standalone Android player with self-hosted WAV/PCM & 7.1 surround Audio server client, local music player, `AudioPlaybackCapture` for apps that permit capture, Computed Studio, SADIE II ear profiles, 360° IMU head tracking, and 8,054 AutoEq headphone corrections.
+
+          ### Licensing & Credits
+          - **Software**: Free and open source under the **Apache License 2.0** (`LICENSE`), provided **"AS IS" without warranty of any kind**.
+          - **Measurements, Fonts & Artwork**: Third-party assets retain their own open licences — **CC BY-SA 4.0** (studio artwork & room impulse responses adapted from WDR / TH Köln measurements by Philipp Stade, Benjamin Bernschütz & Maximilian Rühl; no endorsement implied), **Apache 2.0** (University of York SADIE II HRTFs), **MIT** (University of Surrey IoSR BRIRs & Jaakko Pasanen's AutoEq catalogue), **CIPIC** (UC Davis HRTF), and **SIL OFL 1.1** (Inter typeface). Full texts are bundled in `LICENSES.md` and `NOTICES/` inside every download.
+          - **Hearing Safety**: Always start playback at a low volume and keep a hardware volume ceiling on your output.
+          EOF
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: RELEASE_NOTES.md
+          files: release-assets/*
+          fail_on_unmatched_files: true

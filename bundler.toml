@@ -1,0 +1,7 @@
+[open-headstage]
+name = "Open Headstage"
+version = "0.1.0"
+vendor = "Open Headstage contributors"
+description = "Binaural speaker simulation plugin"
+homepage = "https://github.com/KiloHertzian/Open-Headstage"
+tags = ["AudioEffect", "Stereo", "Spatial"]

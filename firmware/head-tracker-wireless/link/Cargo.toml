@@ -1,0 +1,15 @@
+[package]
+name = "headstage-tracker-link"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "The logic of the wireless head tracker that needs no hardware: radio frames, order, pairing, channels, sleep"
+publish = false
+
+[dependencies]
+headstage-tracker-wire = { path = "../../head-tracker/wire" }
+
+[dev-dependencies]
+# The reader on the computer, to test what it does with what the dongle sends.
+headstage-head = { path = "../../../crates/headstage-head" }

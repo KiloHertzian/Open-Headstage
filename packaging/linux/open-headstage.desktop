@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open Headstage
+Comment=Hear every sound through a measured room on headphones
+Exec=headstage-live
+Icon=audio-headphones
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=open-headstage

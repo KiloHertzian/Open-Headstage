@@ -1,0 +1,22 @@
+[package]
+name = "headstage-dsp"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Shared impulse-response loader, custom transient stage, computed studio, and tone shaping"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:dirs"]
+
+[dependencies]
+headstage-core = { path = "../headstage-core" }
+headstage-ears = { path = "../headstage-ears" }
+headstage-eq = { path = "../headstage-eq" }
+headstage-room = { path = "../headstage-room" }
+realfft = "3"
+dirs = { version = "5.0.1", optional = true }
+
+[dev-dependencies]
+rand = "0.8"

@@ -1,0 +1,13 @@
+[package]
+name = "headstage-core"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Zero-delay binaural convolution engine for Open Headstage"
+
+[dependencies]
+realfft = "3"
+
+[dev-dependencies]
+rand = "0.8"

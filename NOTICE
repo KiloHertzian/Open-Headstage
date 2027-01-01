@@ -1,0 +1,38 @@
+Open Headstage
+Copyright 2025 SignalVerse and the Open Headstage contributors
+
+This product is licensed under the Apache License, Version 2.0 (file LICENSE).
+
+The fonts, pictures and measurement data that come with Open Headstage keep their own licences.
+The Apache licence does not cover them.
+
+1. The images in crates/headstage-ui/textures, the picture docs/images/window-seat.jpg, which
+   shows them, and room files converted from the same collection, are licensed CC BY-SA 4.0,
+   https://creativecommons.org/licenses/by-sa/4.0/
+
+   Adapted from "WDR control rooms" binaural room impulse responses and photographs by Philipp
+   Stade, Benjamin Bernschütz and Maximilian Rühl (TH Köln, with Westdeutscher Rundfunk),
+   https://zenodo.org/records/3930833. Original published as CC BY 4.0 (record) and CC BY-SA 3.0
+   (paper). Changes are listed in LICENSES.md. No endorsement by the authors, TH Köln or WDR is
+   implied.
+
+2. Inter typeface, copyright 2016 The Inter Project Authors, SIL Open Font License 1.1.
+   Changed: fewer characters, and all digits set to one width.
+
+3. data/hrtf/subject_003.sofa: subject 003 of the CIPIC HRTF database, CIPIC Interface
+   Laboratory, University of California, Davis, under the licence quoted in LICENSES.md.
+
+4. crates/headstage-ears/data/ears.bin: from the SADIE II Database, Copyright 2018 The University
+   of York, Apache License 2.0. This product includes data developed at The Audio Lab, University
+   of York, UK (Cal Armstrong, Lewis Thresh, Gavin Kearney) as part of the SADIE Project. Also from
+   Real Room BRIRs by Chris Hummersone, Copyright (c) 2016 Institute of Sound Recording, MIT
+   License. Changes and licence texts are in the same folder.
+
+The code of others that is built into a program is listed, with its licence texts, in the file
+that "python3 tools/notices.py" makes for that build.
+
+Dolby and Dolby Atmos are trademarks of Dolby Laboratories. DTS and DTS:X are trademarks of DTS,
+Inc. REAPER is a trademark of Cockos Incorporated. Android is a trademark of Google LLC. Headphone
+brand and model names belong to their owners. Open Headstage is an independent project: none of
+these companies made, tested, certified, endorses or supports it. Their names are used only to
+describe.

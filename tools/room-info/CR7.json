@@ -1,0 +1,14 @@
+{
+  "name": "WDR Control Room 7 (full, 0.5 s)",
+  "credit": "WDR Control Room 1 & Control Room 7 impulse responses captured by Philipp Stade, Benjamin Bernschütz, and Maximilian Rühl (TH Köln — Institute of Communication Systems, in cooperation with Westdeutscher Rundfunk Köln, 2012; Zenodo 3930833, CC BY 4.0). Converted room files: CC BY-SA 4.0.",
+  "width_m": 7.26,
+  "depth_m": 7.33,
+  "height_m": 2.9,
+  "ear_height_m": 1.27,
+  "speaker_angle_deg": 30,
+  "approximate": [
+    "height_m",
+    "speaker_angle_deg"
+  ],
+  "notes": "The room has many corners. 7.26 m wide and 7.33 m deep are its main spans. The ceiling has steps. The speaker angle comes from photos of the room, not from the authors' paper. The speaker distance is not known."
+}

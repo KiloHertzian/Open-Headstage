@@ -1,0 +1,33 @@
+# A workspace of its own: it builds for the microcontroller, not the computer.
+
+[workspace]
+members = ["wire"]
+
+[package]
+name = "headstage-head-tracker"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Firmware of the Open Headstage head tracker (RP2040 and LSM6DSV16X)"
+publish = false
+
+[dependencies]
+headstage-tracker-wire = { path = "wire", features = ["bus"] }
+cortex-m = { version = "0.7", features = ["inline-asm"] }
+cortex-m-rt = "0.7"
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-futures = "0.1"
+embassy-rp = { version = "0.10", features = ["rp2040", "time-driver", "critical-section-impl"] }
+embassy-time = "0.5"
+# 0.6 and not newer: it matches the USB driver of embassy-rp 0.10.
+embassy-usb = "0.6"
+panic-halt = "1"
+# The colour type of the light driver.
+smart-leds = "0.4"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+# Symbols are kept in the ELF file; the UF2 does not carry them.
+debug = 2

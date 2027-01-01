@@ -1,0 +1,14 @@
+[package]
+name = "headstage-head"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Where the listener's head is: head trackers, centre, smoothing, for Open Headstage"
+
+[dependencies]
+headstage-tracker-wire = { path = "../../firmware/head-tracker/wire" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# poll() on a raw MIDI device without unsafe code.
+rustix = { version = "1", features = ["event", "fs"] }

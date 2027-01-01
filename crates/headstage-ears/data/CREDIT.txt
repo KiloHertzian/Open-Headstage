@@ -1,0 +1,19 @@
+The ears in Open Headstage are made from two collections of measurements.
+
+SADIE Database. Copyright 2018 The University of York. This product includes data developed at The
+Audio Lab, University of York, UK (Cal Armstrong, Lewis Thresh, Gavin Kearney) as part of the SADIE
+Project. Licensed under the Apache License, Version 2.0.
+Used: subjects H6, H10, H12, H14, H18, H19, D1 and D2 of the SADIE II Database; averages of all 18.
+https://www.york.ac.uk/sadie-project/database.html and https://zenodo.org/records/12092466
+C. Armstrong, L. Thresh, D. Murphy, G. Kearney: A Perceptual Evaluation of Individual and
+Non-Individual HRTFs: A Case Study of the SADIE II Database. Applied Sciences 8(11), 2029, 2018,
+https://doi.org/10.3390/app8112029
+
+Real Room BRIRs by Chris Hummersone, Institute of Sound Recording, University of Surrey.
+The MIT License (MIT). Copyright (c) 2016 Institute of Sound Recording.
+Used: the direct sound in rooms A to D, for the dummy head Cortex Mk.2.
+https://github.com/IoSR-Surrey/RealRoomBRIRs
+
+Changed: only directions at ear height; the average over all directions removed; smoothed over a
+third of an octave; left and right ear averaged as mirror images; the time between the ears kept as
+a number; stored in steps of a quarter dB. Neither university endorses this project.

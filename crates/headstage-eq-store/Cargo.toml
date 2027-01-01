@@ -1,0 +1,20 @@
+[package]
+name = "headstage-eq-store"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Finds headphone corrections in the AutoEq repository and keeps them on the device"
+
+[features]
+# A small HTTPS client, for apps that do not bring their own.
+http = ["dep:ureq"]
+
+[dependencies]
+headstage-eq = { path = "../headstage-eq" }
+miniz_oxide = "0.8"
+ureq = { version = "2.12", default-features = false, features = ["tls"], optional = true }
+
+[[bin]]
+name = "headstage-eq"
+required-features = ["http"]

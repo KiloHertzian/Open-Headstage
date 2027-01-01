@@ -1,0 +1,75 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PYTHONUTF8: "1"
+
+jobs:
+  linux:
+    name: Linux Build, Tests & Compliance
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libclang-dev libpipewire-0.3-dev \
+            libgl-dev libegl1 libgl1-mesa-dri libx11-xcb-dev libmysofa-dev libasound2-dev libjack-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.87.0
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: ci-linux
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Verify SBOM, notices & privacy guard
+        run: |
+          python3 tools/sbom.py --check
+          python3 tools/privacy_check.py
+          python3 tools/notices.py live
+          python3 tools/notices.py plugin
+
+      - name: Build & test workspace
+        env:
+          SEAT_NO_GL: "1"
+        run: |
+          cargo test --locked -p headstage-dsp
+          cargo test --locked -p headstage-ears
+          cargo test --locked -p headstage-ui
+          cargo test --locked -p headstage-live
+          cargo build --release --locked --lib -p open-headstage
+
+  windows:
+    name: Windows Build & Tests (WASAPI)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.87.0
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: ci-windows
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build & test Windows standalone + CLAP plug-in
+        run: |
+          cargo test --locked -p headstage-dsp
+          cargo build --release --locked -p headstage-live
+          cargo build --release --locked --lib -p open-headstage

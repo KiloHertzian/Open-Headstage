@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+testsource/build/
+rust/target/
+local.properties
+# Room files and builds that contain them never go in git.
+*.wav
+*.apk
+__pycache__/

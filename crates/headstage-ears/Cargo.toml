@@ -1,0 +1,14 @@
+[package]
+name = "headstage-ears"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.87"
+description = "Exchanges the ears that a measured room was recorded with, for Open Headstage"
+
+[dependencies]
+headstage-core = { path = "../headstage-core" }
+realfft = "3"
+
+[dev-dependencies]
+hound = "3.5"

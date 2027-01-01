@@ -1,0 +1,69 @@
+{
+  "schema": "open-headstage.studio-scenes.v1",
+  "dimensions_px": [1440, 1072],
+  "format": "image/webp",
+  "speaker_tag_anchor_y_ratio": 0.56,
+  "scenes": [
+    {
+      "id": "mastering",
+      "drawable": "studio_mastering.webp",
+      "title": "Timber mastering suite",
+      "room_category": "mastering_control_room",
+      "monitors": "3-way matte stand-mounted main monitors",
+      "acoustic_treatment": ["vertical oak diffusion slats", "charcoal broadband absorption panels"],
+      "furniture": "low-profile analog mastering console",
+      "depicts_real_studio": false,
+      "depicts_brands": false,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "listening",
+      "drawable": "studio_listening.webp",
+      "title": "Reference listening room",
+      "room_category": "itu_bs1116_critical_listening_lab",
+      "monitors": "2-way freestanding reference monitors on steel stands",
+      "acoustic_treatment": ["ash wood quadratic-residue diffuser (QRD)", "slate fabric side absorbers", "wool acoustic floor rug"],
+      "furniture": "none (zero console reflection)",
+      "depicts_real_studio": false,
+      "depicts_brands": false,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "nearfield",
+      "drawable": "studio_nearfield.webp",
+      "title": "Nearfield project studio",
+      "room_category": "nearfield_project_room",
+      "monitors": "compact 2-way nearfield monitors on isolation stands",
+      "acoustic_treatment": ["framed dark mineral-wool broadband panels"],
+      "furniture": "minimal dark oak producer desk with rotary monitor controller",
+      "depicts_real_studio": false,
+      "depicts_brands": false,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "walnut",
+      "drawable": "studio_walnut.webp",
+      "title": "Concrete & walnut control room",
+      "room_category": "recording_studio_control_room",
+      "monitors": "3-way walnut-cheeked studio main monitors on stands",
+      "acoustic_treatment": ["architectural acoustic concrete", "ceiling absorption cloud", "double-pane angled live-room glass"],
+      "furniture": "analog console with warm VU meter bridge",
+      "depicts_real_studio": false,
+      "depicts_brands": false,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "classic",
+      "drawable": "studio.webp",
+      "title": "Broadcast console (classic)",
+      "room_category": "broadcast_control_room",
+      "monitors": "3-way broadcast control monitors",
+      "acoustic_treatment": ["perforated wood acoustic ceiling and wall panels"],
+      "furniture": "large broadcast mixing console",
+      "depicts_real_studio": false,
+      "depicts_brands": false,
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Adapted from WDR control rooms photographs by P. Stade, B. Bernschuetz & M. Ruehl (TH Koeln, Zenodo 3930833)"
+    }
+  ]
+}
